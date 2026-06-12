@@ -16,6 +16,8 @@ export const createInitialStateFromMap = (map: GameMap, startPos?: Position): Ga
     isGameOver: false,
     isVictory: false,
     score: 0,
+    mapSource: 'random',
+    mapName: '随机地牢',
   };
 };
 
@@ -98,6 +100,9 @@ export const movePlayer = (state: GameState, direction: Direction): MoveResult =
     isGameOver: hitTrap,
     isVictory: won,
     score,
+    mapSource: state.mapSource,
+    mapId: state.mapId,
+    mapName: state.mapName,
   };
 
   return { newState, collectedTreasure, hitTrap, won };

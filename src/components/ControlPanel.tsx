@@ -1,9 +1,22 @@
 import React from 'react';
-import { Save, FolderOpen, RefreshCw, Pencil, ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  Save,
+  FolderOpen,
+  RefreshCw,
+  Pencil,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Map as MapIcon,
+  Trophy,
+} from 'lucide-react';
 import type { Direction } from '@/types/game';
 
 interface ControlPanelProps {
   onNewGame: () => void;
+  onSelectLevel: () => void;
+  onOpenLeaderboard: () => void;
   onSave: () => boolean;
   onLoad: () => boolean;
   onOpenEditor: () => void;
@@ -13,6 +26,8 @@ interface ControlPanelProps {
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
   onNewGame,
+  onSelectLevel,
+  onOpenLeaderboard,
   onSave,
   onLoad,
   onOpenEditor,
@@ -73,6 +88,24 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         </button>
 
         <button
+          onClick={onSelectLevel}
+          className="flex items-center gap-2 px-4 py-2.5 bg-indigo-800 hover:bg-indigo-700 border-2 border-indigo-600 hover:border-indigo-400 rounded-lg text-indigo-100 font-semibold transition-all hover:shadow-[0_0_12px_rgba(99,102,241,0.3)] active:scale-95"
+        >
+          <MapIcon size={18} />
+          选择关卡
+        </button>
+
+        <button
+          onClick={onOpenLeaderboard}
+          className="flex items-center gap-2 px-4 py-2.5 bg-amber-800 hover:bg-amber-700 border-2 border-amber-600 hover:border-amber-400 rounded-lg text-amber-100 font-semibold transition-all hover:shadow-[0_0_12px_rgba(251,191,36,0.3)] active:scale-95"
+        >
+          <Trophy size={18} />
+          排行榜
+        </button>
+      </div>
+
+      <div className="flex flex-wrap gap-2 justify-center">
+        <button
           onClick={handleSave}
           className="flex items-center gap-2 px-4 py-2.5 bg-cyan-800 hover:bg-cyan-700 border-2 border-cyan-600 hover:border-cyan-400 rounded-lg text-cyan-100 font-semibold transition-all hover:shadow-[0_0_12px_rgba(6,182,212,0.3)] active:scale-95"
         >
@@ -85,7 +118,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           disabled={!hasSave}
           className={`flex items-center gap-2 px-4 py-2.5 border-2 rounded-lg font-semibold transition-all active:scale-95 ${
             hasSave
-              ? 'bg-amber-800 hover:bg-amber-700 border-amber-600 hover:border-amber-400 text-amber-100 hover:shadow-[0_0_12px_rgba(251,191,36,0.3)]'
+              ? 'bg-rose-800 hover:bg-rose-700 border-rose-600 hover:border-rose-400 text-rose-100 hover:shadow-[0_0_12px_rgba(244,63,94,0.3)]'
               : 'bg-slate-800 border-slate-700 text-slate-500 cursor-not-allowed'
           }`}
         >
